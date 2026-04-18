@@ -1,0 +1,73 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #e6e6fa;
+    margin: 0;
+    text-align: center;
+}
+
+.main-title {
+    font-size: 30px;
+    font-weight: 600;
+    color: #4b0082;
+    margin-top: 40px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin: 20px auto;
+    width: 420px;
+    border-radius: 20px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.1);
+}
+
+input {
+    padding: 10px;
+    width: 85%;
+    margin: 8px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 18px;
+    background: #9370db;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #7b5fcf;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.progress-bar {
+    width: 80%;
+    height: 20px;
+    background: #ddd;
+    border-radius: 10px;
+    margin: 10px auto;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #9370db;
+    border-radius: 10px;
+}
+
+a {
+    text-decoration: none;
+    color: #4b0082;
+    font-weight: bold;
+}

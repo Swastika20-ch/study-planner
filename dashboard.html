@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<h1>📘 Study Planner</h1>
+
+<div class="card">
+<form method="POST">
+    <input name="subjects" placeholder="Subjects (maths,physics)" required><br>
+    <input name="days" placeholder="Days" required><br>
+    <input name="hours" placeholder="Hours/day" required><br>
+    <button>Generate Plan</button>
+</form>
+</div>
+
+<h2>Progress: {{ progress }}%</h2>
+
+<div class="progress-bar">
+    <div class="progress-fill" style="width: {{ progress }}%;"></div>
+</div>
+
+<!-- TASKS -->
+<div class="card">
+<h3>📋 Your Study Plan</h3>
+
+<table>
+<tr>
+    <th>Day</th>
+    <th>Subject</th>
+    <th>Status</th>
+</tr>
+
+{% for t in tasks %}
+<tr>
+    <td>{{ t.task }}</td>
+    <td>{{ t.subject }}</td>
+    <td>
+        {% if t.done == 0 %}
+            <a href="/done/{{ t.id }}">Mark Done</a>
+        {% else %}
+            ✔ Done
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<!-- CALENDAR / HISTORY -->
+<div class="card">
+<h3>📅 Study Calendar</h3>
+
+<table>
+<tr>
+    <th>Date</th>
+    <th>Subject</th>
+    <th>Completed</th>
+    <th>Total</th>
+</tr>
+
+{% for h in history %}
+<tr>
+    <td>{{ h.date }}</td>
+    <td>{{ h.subject }}</td>
+    <td>{{ h.done }}</td>
+    <td>{{ h.total }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+<br>
+
+<div class="card">
+<a href="/adjust">Adjust Plan</a><br><br>
+<a href="/reset">Reset</a><br><br>
+<a href="/logout">Logout</a>
+</div>
+
+</body>
+</html>
